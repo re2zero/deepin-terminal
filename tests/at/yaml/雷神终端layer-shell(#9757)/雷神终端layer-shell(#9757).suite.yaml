@@ -1,0 +1,101 @@
+name: 雷神终端layer-shell(#9757)_suite
+app: deepin-terminal
+description: '覆盖 commit 9814576 新增 Treeland layer-shell 雷神终端交互行为：顶部滑入/滑出、底边拖拽 resize、多屏适配'
+module: 雷神终端layer-shell(#9757)
+tags:
+- layer-shell
+- quake
+- wayland
+fast_fail: false
+env_check: []
+setup:
+- action: session_start
+  command: deepin-terminal
+  wait: 3.0
+suites:
+- id: case_9757001_s1_s1
+  name: 雷神窗口显示
+  description: 按 Alt+F2 触发雷神终端显示，验证 QuakeWindow 窗口出现
+  tags: []
+  steps:
+  - action: keyboard_hot_key
+    key: alt+f2
+    wait: 1.0
+  assert_steps:
+  - action: assert_element
+    selector:
+      name: QuakeWindow
+      role: frame
+  timeout: null
+- id: case_9757002_s1_s1
+  name: 雷神窗口隐藏
+  description: 雷神窗口已显示时按 Alt+F2 隐藏，验证 QuakeWindow 窗口消失
+  tags: []
+  steps:
+  - action: keyboard_hot_key
+    key: alt+f2
+    wait: 1.0
+  - action: keyboard_hot_key
+    key: alt+f2
+    wait: 1.0
+  assert_steps:
+  - action: assert_not_exists
+    selector:
+      name: QuakeWindow
+      role: frame
+  timeout: null
+- id: case_9757003_s1_s1
+  name: 雷神窗口底边拖拽缩放
+  description: 显示雷神窗口后拖拽底边进行缩放，验证窗口缩放后仍可见
+  tags: []
+  steps:
+  - action: keyboard_hot_key
+    key: alt+f2
+    wait: 1.0
+  - action: mouse_drag
+    selector:
+      name: QuakeWindow
+      role: frame
+    wait: 1.0
+  assert_steps:
+  - action: assert_element
+    selector:
+      name: QuakeWindow
+      role: frame
+  timeout: null
+- id: case_9757004_s1_s1
+  name: 雷神窗口反复显隐
+  description: 多次 Alt+F2 切换雷神窗口显隐，验证最终窗口状态正确
+  tags: []
+  steps:
+  - action: keyboard_hot_key
+    key: alt+f2
+    wait: 1.0
+  - action: keyboard_hot_key
+    key: alt+f2
+    wait: 1.0
+  - action: keyboard_hot_key
+    key: alt+f2
+    wait: 1.0
+  assert_steps:
+  - action: assert_element
+    selector:
+      name: QuakeWindow
+      role: frame
+  timeout: null
+- id: case_9757005_s1_s1
+  name: 雷神窗口标题栏可访问
+  description: 显示雷神窗口后验证标题栏 AT-SPI 可访问
+  tags: []
+  steps:
+  - action: keyboard_hot_key
+    key: alt+f2
+    wait: 1.0
+  assert_steps:
+  - action: assert_element
+    selector:
+      name: QuakeWindowTitleBar
+      role: panel
+  timeout: null
+teardown:
+- action: session_stop

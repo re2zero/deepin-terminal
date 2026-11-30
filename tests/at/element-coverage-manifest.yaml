@@ -1,0 +1,40 @@
+metadata:
+  generated_at: '2026-11-30T15:05:00'
+  app: deepin-terminal
+  source: code-increment-9814576
+elements:
+  - ui_name: 雷神终端窗口
+    id_name: QuakeWindow
+    object_name: QuakeWindow
+    role: frame
+    locator: accessible_id
+    desc: commit 9814576 新增 layer-shell 雷神终端窗口（setAccessibleName + setObjectName 在 mainwindow.cpp:3259-3260）
+    covered_by:
+      - case_9757001_s1
+      - case_9757002_s1
+      - case_9757003_s1
+      - case_9757004_s1
+  - ui_name: 雷神终端标题栏
+    id_name: QuakeWindowTitleBar
+    object_name: QuakeWindowTitleBar
+    role: panel
+    locator: accessible_id
+    desc: 雷神终端标题栏（setAccessibleName + setObjectName 在 mainwindow.cpp:3289-3290）
+    covered_by:
+      - case_9757005_s1
+  - ui_name: 雷神终端layer-shell滑入滑出动画
+    id_name: TBD
+    object_name: TBD
+    role: N/A
+    locator: N/A
+    desc: 合成器（Treeland）驱动的 Wayland 层面动画，AT-SPI 无法感知
+    covered_by: []
+    unresolved: true
+  - ui_name: 雷神终端多屏适配
+    id_name: TBD
+    object_name: TBD
+    role: N/A
+    locator: N/A
+    desc: adaptToCursorScreen 需要 multi-output 环境，单屏 AT-SPI 环境不可测
+    covered_by: []
+    unresolved: true

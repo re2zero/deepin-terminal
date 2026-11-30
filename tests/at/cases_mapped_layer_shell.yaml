@@ -1,0 +1,139 @@
+metadata:
+  generated_at: '2026-11-30T15:00:00'
+  source: code-increment-9814576
+  app: deepin-terminal
+  notes: 增量生成——覆盖 commit 9814576 新增的 Treeland layer-shell 雷神终端交互行为变更（顶部滑入/滑出、底边拖拽 resize、多屏适配）。
+cases:
+- id: case_9757001_s1
+  name: 雷神窗口显示
+  module: 雷神终端layer-shell(#9757)
+  status: active
+  annotation:
+    测试界面: 终端-雷神终端layer-shell(#9757)
+    测试功能: 雷神窗口显示
+    前置条件: deepin-terminal 已启动
+    AT元素引用:
+    - QuakeWindow
+  steps:
+  - step_type: action
+    description: 按 Alt+F2 触发雷神终端显示（layer-shell 下合成器从顶部滑入）
+    action: keyboard_hot_key
+    key: alt+f2
+  - step_type: assert
+    description: 检查雷神终端窗口已显示
+    action: assert_element
+    selector: &quake_frame
+      name: QuakeWindow
+      role: frame
+- id: case_9757002_s1
+  name: 雷神窗口隐藏
+  module: 雷神终端layer-shell(#9757)
+  status: active
+  annotation:
+    测试界面: 终端-雷神终端layer-shell(#9757)
+    测试功能: 雷神窗口隐藏
+    前置条件: deepin-terminal 已启动，雷神窗口已显示
+    AT元素引用:
+    - QuakeWindow
+  steps:
+  - step_type: action
+    description: 按 Alt+F2 切换雷神终端隐藏（layer-shell 下合成器向顶部滑出）
+    action: keyboard_hot_key
+    key: alt+f2
+  - step_type: assert
+    description: 检查雷神终端窗口已隐藏
+    action: assert_not_exists
+    selector: *quake_frame
+- id: case_9757003_s1
+  name: 雷神窗口底边拖拽缩放
+  module: 雷神终端layer-shell(#9757)
+  status: active
+  annotation:
+    测试界面: 终端-雷神终端layer-shell(#9757)
+    测试功能: 雷神窗口底边拖拽缩放
+    前置条件: deepin-terminal 已启动，雷神窗口已显示
+    AT元素引用:
+    - QuakeWindow
+  steps:
+  - step_type: action
+    description: 按 Alt+F2 显示雷神终端
+    action: keyboard_hot_key
+    key: alt+f2
+  - step_type: action
+    description: 鼠标拖拽窗口底边进行缩放（layer-shell 下客户端实现 resize）
+    action: mouse_drag
+    selector: *quake_frame
+  - step_type: assert
+    description: 检查雷神终端窗口在缩放后仍然可见
+    action: assert_element
+    selector: *quake_frame
+- id: case_9757004_s1
+  name: 雷神窗口反复显隐
+  module: 雷神终端layer-shell(#9757)
+  status: active
+  annotation:
+    测试界面: 终端-雷神终端layer-shell(#9757)
+    测试功能: 雷神窗口反复显隐
+    前置条件: deepin-terminal 已启动
+    AT元素引用:
+    - QuakeWindow
+  steps:
+  - step_type: action
+    description: 第一次按 Alt+F2 显示雷神终端
+    action: keyboard_hot_key
+    key: alt+f2
+  - step_type: action
+    description: 第二次按 Alt+F2 隐藏雷神终端
+    action: keyboard_hot_key
+    key: alt+f2
+  - step_type: action
+    description: 第三次按 Alt+F2 再次显示雷神终端
+    action: keyboard_hot_key
+    key: alt+f2
+  - step_type: assert
+    description: 检查雷神终端窗口在反复显隐后仍然显示
+    action: assert_element
+    selector: *quake_frame
+- id: case_9757005_s1
+  name: 雷神窗口标题栏可访问
+  module: 雷神终端layer-shell(#9757)
+  status: active
+  annotation:
+    测试界面: 终端-雷神终端layer-shell(#9757)
+    测试功能: 雷神窗口标题栏可访问
+    前置条件: deepin-terminal 已启动，雷神窗口已显示
+    AT元素引用:
+    - QuakeWindowTitleBar
+  steps:
+  - step_type: action
+    description: 按 Alt+F2 显示雷神终端
+    action: keyboard_hot_key
+    key: alt+f2
+  - step_type: assert
+    description: 检查雷神终端标题栏可访问
+    action: assert_element
+    selector: &quake_titlebar
+      name: QuakeWindowTitleBar
+      role: panel
+- id: case_9757006_s1
+  name: 雷神窗口layer-shell滑入滑出动画
+  module: 雷神终端layer-shell(#9757)
+  status: unsupported
+  reason: 合成器（Treeland）驱动的动画行为，非客户端 AT-SPI 可测；layer-shell map/unmap 的滑入滑出由合成器在 Wayland 层面执行，AT-SPI 无法感知动画过程。
+  annotation:
+    测试界面: 终端-雷神终端layer-shell(#9757)
+    测试功能: 雷神窗口layer-shell滑入滑出动画
+    前置条件: Wayland + Treeland 环境
+    AT元素引用: []
+  steps: []
+- id: case_9757007_s1
+  name: 雷神窗口多屏适配
+  module: 雷神终端layer-shell(#9757)
+  status: unsupported
+  reason: 多屏环境适配（adaptToCursorScreen）需要物理多显示器环境，AT-SPI 测试环境通常单屏；且 layer-shell 下 output 切换由合成器管理，客户端仅请求。
+  annotation:
+    测试界面: 终端-雷神终端layer-shell(#9757)
+    测试功能: 雷神窗口多屏适配
+    前置条件: 多显示器环境
+    AT元素引用: []
+  steps: []
